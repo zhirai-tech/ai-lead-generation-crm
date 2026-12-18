@@ -20,14 +20,9 @@ No automatic bulk sending by default. Desktop test builds ship with global sendi
 
 [GitHub Releases](https://github.com/zhirai-tech/ai-lead-generation-crm/releases)
 
-- Windows Full: no Node.js required; extract and run `LAUNCH-ZHIRAI.bat`.
-- Windows Basic: requires Node.js 22.5+; extract and run `START-WINDOWS-BASIC.bat`.
-- macOS: Apple Silicon (M1–M4) and macOS 13+ only.
-  - The package is a **`.tar.gz` archive, not a DMG/ISO image**.
-  - Double-click it in Finder to extract, then open `ZHIRAI-Base.app`.
-  - If macOS blocks the unsigned app: right-click the app → **Open** → **Open** again.
-  - No Node.js and no Terminal command are required.
-  - Full guide: [macOS installation guide](docs/MACOS-INSTALL-GUIDE.md)
+- **Windows Basic** (`ZHIRAI-1.1.0-1025-Windows-Basic.zip`): requires Node.js 22.5+; extract and run `START-WINDOWS-BASIC.bat`.
+
+The Windows Full and macOS packages described in earlier revisions are not attached to the current GitHub Release; only the Windows Basic package is available here right now.
 
 ### Current capabilities
 
@@ -46,7 +41,7 @@ No automatic bulk sending by default. Desktop test builds ship with global sendi
 - Native ES Modules frontend; no frontend build step.
 - SQLite WAL; Electron 45 desktop shell for packaged builds.
 - Playwright for optional web discovery.
-- Windows Full does not require Node.js; Windows Basic does.
+- Only the Windows Basic package is currently attached to the GitHub Release; it requires Node.js 22.5+.
 
 ### Run from source
 
@@ -67,7 +62,7 @@ npm test
 
 Latest actual result: 428 tests, 427 passed, 1 skipped, 0 failed.
 
-Not yet fully validated: real-world company discovery, external search, website crawling and real SMTP/IMAP delivery. Customer-qualification accuracy has no real human-labelled benchmark, so no 60%/70% claim is made. The macOS build is unsigned/unnotarized and arm64-only.
+Not yet fully validated: real-world company discovery, external search, website crawling and real SMTP/IMAP delivery. Customer-qualification accuracy has no real human-labelled benchmark, so no 60%/70% claim is made. The Windows Full and macOS packages referred to in earlier revisions are not attached to the current GitHub Release.
 
 ### Security
 

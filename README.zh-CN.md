@@ -20,14 +20,9 @@
 
 [GitHub Releases](https://github.com/zhirai-tech/ai-lead-generation-crm/releases)
 
-- Windows 完整版：免安装 Node.js，解压后双击 `LAUNCH-ZHIRAI.bat`。
-- Windows 基础版：需要 Node.js 22.5+，解压后双击 `START-WINDOWS-BASIC.bat`。
-- macOS：仅 Apple Silicon（M1–M4），要求 macOS 13 或以上。
-  - 这是 **`.tar.gz` 压缩包，不是 DMG/ISO 镜像**。
-  - 在 Finder 里双击解压，然后打开 `ZHIRAI-Base.app`。
-  - 如果被系统拦截，右键应用 →“打开”→ 再点“打开”。
-  - 不需要 Node.js，也不需要打开终端敲命令。
-  - 完整白话说明：[macOS 安装与使用说明](docs/MACOS-INSTALL-GUIDE-zh-CN.md)
+- **Windows 基础版**（`ZHIRAI-1.1.0-1025-Windows-Basic.zip`）：需要 Node.js 22.5+，解压后双击 `START-WINDOWS-BASIC.bat`。
+
+之前的文档中提到的 Windows 完整版与 macOS 包目前没有附在当前 GitHub Release 上；现在这里实际可下载的只有 Windows 基础版。
 
 ### 当前能力
 
@@ -46,7 +41,7 @@
 - 原生 ES Modules 前端，无前端构建步骤。
 - SQLite WAL；Electron 45 桌面壳（仅桌面包）。
 - Playwright 用于可选的网页发现。
-- Windows 完整版无需 Node.js；基础版需要 Node.js。
+- 当前 GitHub Release 只附有 Windows 基础版，需要 Node.js 22.5+。
 
 ### 源码启动
 
@@ -67,7 +62,7 @@ npm test
 
 最近实际结果：428 项，427 通过，1 跳过，0 失败。
 
-尚未完成：真实企业发现、外部搜索、官网抓取、真实 SMTP/IMAP 发信的全量验收；客户筛选准确率缺少真实人工标注基准，不能报告 60%/70% 达标。macOS 包未签名/公证，仅 arm64。
+尚未完成：真实企业发现、外部搜索、官网抓取、真实 SMTP/IMAP 发信的全量验收；客户筛选准确率缺少真实人工标注基准，不能报告 60%/70% 达标。之前文档中提到的 Windows 完整版与 macOS 包目前没有附在当前 GitHub Release 上。
 
 ### 安全
 
