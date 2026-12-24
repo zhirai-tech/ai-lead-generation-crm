@@ -12,6 +12,7 @@
   },
   "version": "1.1.0",
   "status": "maintained",
+  "access": "free",
   "license": "MIT",
   "tagline": {
     "zh": "自托管的 B2B 线索开发与跟进 CRM，默认不群发。",
@@ -159,6 +160,10 @@
       }
     ]
   },
+  "knownIssues": [
+    "真实公司发现、外部搜索、站点抓取、真实 SMTP/IMAP 投递尚未跑通",
+    "线索合格率没有人工标注基准，不对外承诺准确率"
+  ],
   "updates": [
     {
       "date": "2026-12-20",
@@ -179,6 +184,15 @@
       ]
     }
   ],
+  "platforms": [
+    "Windows",
+    "Node.js 22.5+"
+  ],
+  "stack": [
+    "Node.js",
+    "SQLite",
+    "Electron"
+  ],
   "media": {
     "cover": "docs/screenshots/desktop-first-run.png",
     "screenshots": []
@@ -186,7 +200,8 @@
   "links": {
     "repo": "https://github.com/zhirai-tech/ai-lead-generation-crm",
     "site": "https://zhirai.cloud/#work/ai-lead-generation-crm",
-    "releases": "https://github.com/zhirai-tech/ai-lead-generation-crm/releases"
+    "releases": "https://github.com/zhirai-tech/ai-lead-generation-crm/releases",
+    "download": "https://github.com/zhirai-tech/ai-lead-generation-crm/releases/download/v1.1.0-1025-basic/ZHIRAI-1.1.0-1025-Windows-Basic.zip"
   },
   "updatedAt": "2026-12-20"
 }
