@@ -104,6 +104,7 @@ ZHIRAI Studio · <https://zhirai.cloud> · [All works](https://zhirai.cloud/#wor
 
 ## More documentation
 
+- [STANDARD.md](STANDARD.md)
 - [DEPLOY.md](DEPLOY.md)
 - [FEATURE_STATUS.md](FEATURE_STATUS.md)
 - [PROJECT-STATUS-v1.1.md](PROJECT-STATUS-v1.1.md)
