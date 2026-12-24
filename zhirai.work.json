@@ -1,0 +1,192 @@
+{
+  "schema": "zhirai.work/1",
+  "slug": "ai-lead-generation-crm",
+  "order": 3,
+  "name": {
+    "zh": "智能获客与销售外联系统",
+    "en": "AI Lead Generation & Outreach CRM"
+  },
+  "category": {
+    "zh": "工具",
+    "en": "Tool"
+  },
+  "version": "1.1.0",
+  "status": "maintained",
+  "license": "MIT",
+  "tagline": {
+    "zh": "自托管的 B2B 线索开发与跟进 CRM，默认不群发。",
+    "en": "Self-hosted B2B lead generation and outreach CRM that never mass-sends by default."
+  },
+  "intro": {
+    "zh": [
+      "把 ToB 开发流程串成一条线：产品资料 → 定 ICP → 找公司 → 规则打分 → 生成个性化邮件 → 人工审核 → 发送 → 回复分类 → 进销售漏斗。",
+      "打分用的是 rules-v1 规则，每一分都能看到来自哪条规则、为什么被排除，不是黑盒评分。数据全放在本地 SQLite（WAL 模式），带备份和审计日志。"
+    ],
+    "en": [
+      "It chains the outbound workflow into one line: product notes, ICP, company discovery, rule-based scoring, personalised drafts, human approval, sending, reply triage and pipeline.",
+      "Scoring uses rules-v1, where every point shows which rule produced it and why a lead was excluded. Data lives in local SQLite in WAL mode with backups and audit logs."
+    ]
+  },
+  "features": {
+    "zh": [
+      "公司与联系人、来源与验证记录，邮箱按置信度分级",
+      "ICP：国家地区、公司类型、规模、关键词、排除项、最低分",
+      "发现任务：网页 / CSV 来源、邮箱推断、MX 校验",
+      "发信：模板、AI 草稿、合规提示、人工审批、发送管线",
+      "收件箱：回复分类、建议回复、人工接管、销售漏斗"
+    ],
+    "en": [
+      "Companies and contacts with source and verification records, email confidence levels",
+      "ICP: countries, company types, size, keywords, exclusions, minimum score",
+      "Discovery tasks: web / CSV sources, email inference, MX validation",
+      "Outreach: templates, AI drafts, compliance hints, human approval, send pipeline",
+      "Inbox: reply triage, suggested replies, manual takeover, sales pipeline"
+    ]
+  },
+  "requirements": {
+    "zh": [
+      [
+        "Node.js",
+        ">= 22.5（用内置 node:sqlite）"
+      ],
+      [
+        "数据库",
+        "SQLite（WAL 模式），无需单独布库"
+      ],
+      [
+        "可选依赖",
+        "Playwright（跑网页线索发现）"
+      ],
+      [
+        "桌面打包",
+        "Windows Basic 版打包用 Electron 45，需要 Node 22.5+"
+      ]
+    ],
+    "en": [
+      [
+        "Node.js",
+        ">= 22.5 (uses the built-in node:sqlite)"
+      ],
+      [
+        "Database",
+        "SQLite in WAL mode, no separate server"
+      ],
+      [
+        "Optional",
+        "Playwright for web lead discovery"
+      ],
+      [
+        "Desktop build",
+        "Windows Basic packaging uses Electron 45 and needs Node 22.5+"
+      ]
+    ]
+  },
+  "install": {
+    "zh": [
+      {
+        "t": "从源码跑",
+        "d": "装依赖、拷环境变量、初始化数据库、启动。",
+        "cmd": "npm install\ncp .env.example .env\nnpm run init-db\nnpm start"
+      },
+      {
+        "t": "打开后台",
+        "d": "默认地址 http://127.0.0.1:4173"
+      },
+      {
+        "t": "或者直接用 Windows 包",
+        "d": "下载 ZHIRAI-1.1.0-1025-Windows-Basic.zip，解压后运行 START-WINDOWS-BASIC.bat。"
+      },
+      {
+        "t": "跑测试",
+        "cmd": "npm test"
+      }
+    ],
+    "en": [
+      {
+        "t": "Run from source",
+        "d": "Install dependencies, copy env vars, initialise the database, start.",
+        "cmd": "npm install\ncp .env.example .env\nnpm run init-db\nnpm start"
+      },
+      {
+        "t": "Open the console",
+        "d": "Default address http://127.0.0.1:4173"
+      },
+      {
+        "t": "Or use the Windows build",
+        "d": "Download ZHIRAI-1.1.0-1025-Windows-Basic.zip and run START-WINDOWS-BASIC.bat."
+      },
+      {
+        "t": "Run tests",
+        "cmd": "npm test"
+      }
+    ]
+  },
+  "faq": {
+    "zh": [
+      {
+        "q": "会自动群发邮件吗？",
+        "a": "不会。桌面测试包默认 GLOBAL_SEND_PAUSED=1，全局发送是暂停的，必须人工审批放行。真发信之前还要配好 SPF/DKIM/DMARC、退订和抑制名单。"
+      },
+      {
+        "q": "启动时提示迁移门禁失败？",
+        "a": "数据库迁移要求显式指定 MIGRATION_EXPECTED_DB_PATH 和 MIGRATION_ALLOWLIST 两个变量，没配就会被拦下来。"
+      },
+      {
+        "q": "测试跑得怎么样？",
+        "a": "最近一次实际结果：428 个测试，427 通过、1 跳过、0 失败。"
+      },
+      {
+        "q": "哪些功能还没验证？",
+        "a": "真实公司发现、外部搜索、站点抓取、真实 SMTP/IMAP 投递都还没完全跑通；客户合格率没有人工标注的基准，所以不对外承诺 60%、70% 这类准确率。"
+      }
+    ],
+    "en": [
+      {
+        "q": "Does it mass-send emails?",
+        "a": "No. The desktop test build ships with GLOBAL_SEND_PAUSED=1 and every send needs human approval. Real sending also requires SPF/DKIM/DMARC, unsubscribe and suppression lists."
+      },
+      {
+        "q": "Startup fails on a migration gate?",
+        "a": "Database migrations require MIGRATION_EXPECTED_DB_PATH and MIGRATION_ALLOWLIST to be set explicitly."
+      },
+      {
+        "q": "How are the tests doing?",
+        "a": "Latest run: 428 tests, 427 passed, 1 skipped, 0 failed."
+      },
+      {
+        "q": "Which parts are not verified yet?",
+        "a": "Real company discovery, external search, site crawling and real SMTP/IMAP delivery are not fully proven, and there is no human-labelled baseline for lead quality, so no accuracy percentage is promised."
+      }
+    ]
+  },
+  "updates": [
+    {
+      "date": "2026-12-20",
+      "version": "v1.1.0",
+      "title": "桌面打包换成 Electron 45",
+      "items": [
+        "Windows Basic 包改用 START-WINDOWS-BASIC.bat 启动",
+        "默认 GLOBAL_SEND_PAUSED=1，发信必须人工放行"
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "version": "v1.0.3",
+      "title": "收件箱回复分类重新标定",
+      "items": [
+        "回复分成有意向、待跟进、不相关三类",
+        "人工接管之后不再自动建议回复"
+      ]
+    }
+  ],
+  "media": {
+    "cover": "docs/screenshots/desktop-first-run.png",
+    "screenshots": []
+  },
+  "links": {
+    "repo": "https://github.com/zhirai-tech/ai-lead-generation-crm",
+    "site": "https://zhirai.cloud/#work/ai-lead-generation-crm",
+    "releases": "https://github.com/zhirai-tech/ai-lead-generation-crm/releases"
+  },
+  "updatedAt": "2026-12-20"
+}
