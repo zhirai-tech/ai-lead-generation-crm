@@ -1,103 +1,111 @@
 # AI Lead Generation & Outreach CRM
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [Personal Website](https://zhirai.cloud)
+Self-hosted B2B lead generation and outreach CRM that never mass-sends by default.
 
-> A self-hosted AI lead generation and sales CRM workspace: product data → ICP → company discovery → explainable scoring → personalized drafts → human approval → email follow-up → reply classification → pipeline.
+<p>
+  <a href="https://zhirai.cloud/#work/ai-lead-generation-crm"><img src="https://img.shields.io/badge/project-zhirai.cloud-0b7285" alt="project"></a>
+  <a href="https://github.com/zhirai-tech/ai-lead-generation-crm/releases"><img src="https://img.shields.io/badge/version-v1.1.0-2f9e44" alt="version"></a>
+  <img src="https://img.shields.io/badge/license-MIT-868e96" alt="license">
+  <img src="https://img.shields.io/badge/access-free-1971c2" alt="access">
+</p>
 
-No automatic bulk sending by default. Desktop test builds ship with global sending paused.
+> Project page: https://zhirai.cloud/#work/ai-lead-generation-crm · [Releases](https://github.com/zhirai-tech/ai-lead-generation-crm/releases) · [中文文档](README.zh-CN.md)
 
-**Latest version:** `1.1.0-1025` (2026-10-25)  
-**Status:** `BETA`  
-**License:** MIT
+It chains the outbound workflow into one line: product notes, ICP, company discovery, rule-based scoring, personalised drafts, human approval, sending, reply triage and pipeline.
 
----
+Scoring uses rules-v1, where every point shows which rule produced it and why a lead was excluded. Data lives in local SQLite in WAL mode with backups and audit logs.
 
-### Screenshot
+![AI Lead Generation & Outreach CRM](docs/screenshots/desktop-first-run.png)
 
-![ZHIRAI desktop first-run](docs/screenshots/desktop-first-run.png)
+## Features
 
-### Download
+- Companies and contacts with source and verification records, email confidence levels
+- ICP: countries, company types, size, keywords, exclusions, minimum score
+- Discovery tasks: web / CSV sources, email inference, MX validation
+- Outreach: templates, AI drafts, compliance hints, human approval, send pipeline
+- Inbox: reply triage, suggested replies, manual takeover, sales pipeline
 
-[GitHub Releases](https://github.com/zhirai-tech/ai-lead-generation-crm/releases)
+## Requirements
 
-- **Windows Basic** (`ZHIRAI-1.1.0-1025-Windows-Basic.zip`): requires Node.js 22.5+; extract and run `START-WINDOWS-BASIC.bat`.
+| Item | Requirement |
+| --- | --- |
+| Platforms | Windows / Node.js 22.5+ |
+| Stack | Node.js / SQLite / Electron |
+| Node.js | >= 22.5 (uses the built-in node:sqlite) |
+| Database | SQLite in WAL mode, no separate server |
+| Optional | Playwright for web lead discovery |
+| Desktop build | Windows Basic packaging uses Electron 45 and needs Node 22.5+ |
 
-The Windows Full and macOS packages described in earlier revisions are not attached to the current GitHub Release; only the Windows Basic package is available here right now.
+## Install
 
-### Current capabilities
+1. **Run from source** — Install dependencies, copy env vars, initialise the database, start.
 
-- Companies, contacts, sources and verification records; contact roles and email-confidence levels.
-- Product data, images/PDF, specifications, certifications, capacity, MOQ, lead time and keywords.
-- ICP: countries/regions, company types, sizes, roles, keywords, exclusions and minimum score.
-- Discovery runs, web/CSV sources, email inference and MX validation.
-- Rule-based `rules-v1` scoring: product match, company type, region, buying scenario, confidence, contact quality and recency, with factors and exclusion reasons.
-- Outreach templates, AI drafts, quality/compliance notes, human approval and send pipeline.
-- Inbox, reply classification, suggested replies, human takeover and sales pipeline.
-- Local SQLite (WAL), backups, audit log, job queue and usage records.
+   ```bash
+   npm install
+   cp .env.example .env
+   npm run init-db
+   npm start
+   ```
 
-### Stack
+2. **Open the console** — Default address http://127.0.0.1:4173
 
-- Node.js >= 22.5 with built-in `node:sqlite`.
-- Native ES Modules frontend; no frontend build step.
-- SQLite WAL; Electron 45 desktop shell for packaged builds.
-- Playwright for optional web discovery.
-- Only the Windows Basic package is currently attached to the GitHub Release; it requires Node.js 22.5+.
+3. **Or use the Windows build** — Download ZHIRAI-1.1.0-1025-Windows-Basic.zip and run START-WINDOWS-BASIC.bat.
 
-### Run from source
+4. **Run tests**
 
-```bash
-npm install
-cp .env.example .env
-npm run init-db
-npm start
-```
+   ```bash
+   npm test
+   ```
 
-Default URL: `http://127.0.0.1:4173`. The migration gate requires explicit `MIGRATION_EXPECTED_DB_PATH` and `MIGRATION_ALLOWLIST`.
+## Usage
 
-### Tests and limitations
+- Skip the build: grab the [release package](https://github.com/zhirai-tech/ai-lead-generation-crm/releases/download/v1.1.0-1025-basic/ZHIRAI-1.1.0-1025-Windows-Basic.zip)
+- Runs on: Windows / Node.js 22.5+
 
-```bash
-npm test
-```
+## FAQ
 
-Latest actual result: 428 tests, 427 passed, 1 skipped, 0 failed.
+**Q: Does it mass-send emails?**
 
-Not yet fully validated: real-world company discovery, external search, website crawling and real SMTP/IMAP delivery. Customer-qualification accuracy has no real human-labelled benchmark, so no 60%/70% claim is made. The Windows Full and macOS packages referred to in earlier revisions are not attached to the current GitHub Release.
+No. The desktop test build ships with GLOBAL_SEND_PAUSED=1 and every send needs human approval. Real sending also requires SPF/DKIM/DMARC, unsubscribe and suppression lists.
 
-### Security
+**Q: Startup fails on a migration gate?**
 
-- Do not commit `.env`, databases, keys, logs or customer data.
-- Desktop test builds default to `GLOBAL_SEND_PAUSED=1`.
-- Configure SPF/DKIM/DMARC, unsubscribe, suppression and human approval before real sending.
+Database migrations require MIGRATION_EXPECTED_DB_PATH and MIGRATION_ALLOWLIST to be set explicitly.
 
-### Documentation
+**Q: How are the tests doing?**
 
-- [macOS installation guide](docs/MACOS-INSTALL-GUIDE.md)
-- [Project status](PROJECT_STATUS.md)
-- [Feature status](FEATURE_STATUS.md)
-- [Requirements](REQUIREMENTS.md)
-- [Contributing](CONTRIBUTING.md)
-- [Project rules](PROJECT_RULES.md)
-- [Chinese desktop manual (PDF)](docs/manual/ZHIRAI-AI-Lead-Generation-CRM-1.1.0-1025-Desktop-Manual-zh-CN.pdf)
-- [Chinese desktop manual (Word)](docs/manual/ZHIRAI-AI-Lead-Generation-CRM-1.1.0-1025-Desktop-Manual-zh-CN.docx)
+Latest run: 428 tests, 427 passed, 1 skipped, 0 failed.
 
-### Roadmap
+**Q: Which parts are not verified yet?**
 
-Not implemented yet: real human-labelled accuracy evaluation, more external sources, installer/signing/auto-update. These are plans, not current features.
+Real company discovery, external search, site crawling and real SMTP/IMAP delivery are not fully proven, and there is no human-labelled baseline for lead quality, so no accuracy percentage is promised.
 
-### License
+## Changelog
 
-Project code is licensed under the [MIT License](LICENSE). Redistributions must retain the copyright and permission notice; see [NOTICE](NOTICE). Third-party dependencies, assets and trademarks remain under their respective rights.
+| Version | Date |
+| --- | --- |
+| `v1.1.0` | 2026-12-20 |
+| `v1.0.3` | 2026-12-06 |
 
----
+Full history and assets: [Releases](https://github.com/zhirai-tech/ai-lead-generation-crm/releases).
+
+## Known issues
+
+- Real company discovery, external search, site scraping and real SMTP/IMAP delivery are not fully proven yet.
+- There is no human-labelled ground truth for lead qualification, so no accuracy figures are claimed.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Author & Contact
 
-**ZHIRAI · 智睿科技 · 独立开发者**
+ZHIRAI Studio · <https://zhirai.cloud> · [All works](https://zhirai.cloud/#works)
 
-- Personal website: [zhirai.cloud](https://zhirai.cloud)
-- GitHub: [github.com/zhirai-tech](https://github.com/zhirai-tech)
-- Technical support: [xtang3125@gmail.com](mailto:xtang3125@gmail.com)
-- Business / cooperation: [zhirai@zhirai.cloud](mailto:zhirai@zhirai.cloud)
-- Slogan: *Build Ideas Into Reality / 把想法变成现实*
-- Copyright: © 2026 ZHIRAI. All Rights Reserved.
+## More documentation
+
+- [DEPLOY.md](DEPLOY.md)
+- [FEATURE_STATUS.md](FEATURE_STATUS.md)
+- [PROJECT-STATUS-v1.1.md](PROJECT-STATUS-v1.1.md)
+- [REQUIREMENTS.md](REQUIREMENTS.md)
+- [CONTRIBUTING.md](CONTRIBUTING.md)
