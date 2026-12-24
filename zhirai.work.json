@@ -195,7 +195,9 @@
   ],
   "media": {
     "cover": "docs/screenshots/desktop-first-run.png",
-    "screenshots": []
+    "screenshots": [
+      "docs/screenshots/desktop-first-run.png"
+    ]
   },
   "links": {
     "repo": "https://github.com/zhirai-tech/ai-lead-generation-crm",
